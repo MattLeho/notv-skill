@@ -1,35 +1,21 @@
 # No TV
 
-An agent skill that helps eligible households complete a UK TV Licensing **No Licence Needed** declaration. It goes straight to the declaration, asks for your details, and shows you the information to review before submission.
-
-You must confirm the declaration is true each time, and approve the final submission. A dry run does not submit anything.
+A skill for Claude Code and Codex that helps complete a UK TV Licensing No Licence Needed declaration. A local Python program collects your details in a window and uses Playwright to fill the website. You confirm the statement, then review the site and approve the final submission yourself.
 
 ## Install
 
-For Claude Code or Codex, run in a terminal (requires Node.js 22.20 or later):
+Requires Node.js 22.20 or later. Once published at `github.com/MattLeho/notv`:
 
 ```sh
 npx skills add MattLeho/notv --skill notv -g
 ```
 
-Choose Claude Code, Codex, or both when prompted. Restart the agent if it does not pick up the new skill. This command assumes the repository is published at `github.com/MattLeho/notv`.
+Choose Claude Code, Codex or both. Restart the agent if necessary. Ask it: “Use No TV to help me make a No Licence Needed declaration.”
 
-## Use
+Python, Tkinter, Playwright and the Playwright Chromium browser are required. The skill can guide the setup. The program requires an interactive desktop; remote or sandboxed agents may not be able to open its windows.
 
-Ask your agent: “Use No TV to help me make a No Licence Needed declaration.”
+## Privacy and eligibility
 
-The skill uses your agent's browser where available. It also includes an optional Python and Playwright script. The script saves screenshots, which may contain personal information; keep them private. For a script dry run, first confirm the statement is true, then run:
+Enter details directly into the local window, not the chat. The script holds them in memory and does not intentionally save or print them. They appear on TV Licensing's website and may be handled by the browser or operating system; the input window is not an encrypted secret store. Avoid screen sharing if necessary.
 
-```sh
-pip install playwright
-python -m playwright install chromium
-python skills/notv/scripts/declare.py --config details.json --confirm-statement
-```
-
-Copy `skills/notv/scripts/details.example.json` to a private `details.json` and fill in your details first. A run with `--submit` requires an interactive, visible browser and a separate `SUBMIT` confirmation at the review page.
-
-## Eligibility and privacy
-
-A TV Licence is generally needed to watch or record live TV on any channel or streaming service, or use BBC iPlayer, with limited exceptions. Check [TV Licensing's guidance](https://www.tvlicensing.co.uk/do-you-need-a-licence) for your circumstances. You are responsible for the accuracy of your declaration.
-
-The skill sends your answers to TV Licensing when you submit. Depending on your agent and setup, information you provide may also be processed by your AI provider. Keep your details file and screenshots private. This project is independent and is not affiliated with TV Licensing or the BBC.
+A TV Licence is generally needed to watch or record live TV, or use BBC iPlayer, with limited exceptions. Check [TV Licensing's guidance](https://www.tvlicensing.co.uk/do-you-need-a-licence) for your circumstances. You are responsible for your declaration. This project is independent and not affiliated with TV Licensing or the BBC. Site changes can break automation; check the confirmation and email before retrying.
