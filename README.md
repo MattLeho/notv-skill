@@ -12,7 +12,13 @@ npx skills add MattLeho/notv-skill --skill notv -g
 
 Choose either or both agents. Then ask: “Use No TV to prepare my No Licence Needed declaration and stop for my final review.”
 
-Claude Cowork: download `notv.zip` from this repository and upload under Customize > Skills > Upload a skill, where available. Enable the built-in browser or Claude in Chrome.
+Downloads:
+
+- [Full distribution bundle](https://raw.githubusercontent.com/MattLeho/notv-skill/main/notv.zip): extract first. Contains `notv.skill`, the full `skills/notv/` source folder and this README, matching the original bundle layout.
+- [Installable .skill file](https://raw.githubusercontent.com/MattLeho/notv-skill/main/notv.skill): use this when your importer expects a `.skill` file.
+- [Direct skill-upload ZIP](https://raw.githubusercontent.com/MattLeho/notv-skill/main/notv-upload.zip): use this when your importer expects a ZIP containing `notv/SKILL.md`. Do not upload the outer distribution bundle to a direct skill-ZIP importer.
+
+For Claude Cowork, use Customize > Skills > Upload a skill where available; choose the file extension accepted by your picker. Enable the built-in browser or Claude in Chrome. These are skill packages; they do not add a plugin manifest or install a cloud connector.
 
 ChatGPT Work desktop: ask the skill installer/creator to install the skill folder at https://github.com/MattLeho/notv-skill/tree/main/skills/notv into your local skills. Local skills do not install a cloud plugin or automatically become available on web/mobile. Enable a browser tool in the chat.
 
@@ -39,3 +45,9 @@ A headless live test on 6 December 2026 rejected optional cookies, filled test d
 A TV Licence is generally required to watch or record live TV or use BBC iPlayer, with limited exceptions. Check [TV Licensing's guidance](https://www.tvlicensing.co.uk/do-you-need-a-licence). You are responsible for the accuracy of the declaration. This project is independent of TV Licensing and the BBC.
 
 Codex question prompts: the skill prefers the available interactive question tool, including asynchronous prompts, and waits for actual answers before advancing. Ordinary prompts are not secret-entry fields.
+
+## Build the downloads
+
+Run `python scripts/build_package.py` and `python -m unittest discover -s tests -v` before publishing. The `.skill` and direct upload ZIP contain identical skill files, including the Python helper and both reference guides. The outer distribution ZIP includes the `.skill`, README and source. Packaging tests compare every packaged file against its source.
+
+The main SKILL.md includes the full eligibility statement, interactive question sequence, personal-details questions, browser fallback, cookie rejection, review/handoff, confirmation and reminder rules. Runtime-specific setup and verified selectors remain in supporting references.
