@@ -37,3 +37,5 @@ A headless live test on 6 December 2026 rejected optional cookies, filled test d
 
 
 A TV Licence is generally required to watch or record live TV or use BBC iPlayer, with limited exceptions. Check [TV Licensing's guidance](https://www.tvlicensing.co.uk/do-you-need-a-licence). You are responsible for the accuracy of the declaration. This project is independent of TV Licensing and the BBC.
+
+Codex question prompts: the skill prefers the available interactive question tool, including asynchronous prompts, and waits for actual answers before advancing. Ordinary prompts are not secret-entry fields.

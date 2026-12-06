@@ -17,6 +17,8 @@ Use Claude in Chrome if enabled (`claude --chrome`, subject to its prerequisites
 
 ## Codex
 
+Use `request_user_input_async` for interactive questions when it is available, and wait for the actual response. A tool that returns immediately is supported; it does not need to block. Use `request_user_input` only when that tool is available in the current mode. This applies in both desktop and CLI environments according to their exposed tools.
+
 Install with `npx skills add MattLeho/notv-skill --skill notv -a codex -g`.
 The desktop app can use available browser tools. CLI/IDE sessions need an explicitly configured browser integration; a Python installation alone does not provide user-visible browser handoff.
 
