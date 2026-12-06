@@ -14,8 +14,10 @@ python -m pip install playwright
 python -m playwright install chromium
 ```
 
-Run `python <installed-skill-directory>/scripts/declare.py` locally with a visible desktop and browser. Tell the user to complete the local window, review the website and approve or cancel when prompted. The process must be allowed to remain running while the user interacts; do not terminate it merely because it waits for input. If local GUI interaction is unavailable, explain that limitation and stop. Never submit without the user's explicit approval in this run.
+Run `python <installed-skill-directory>/scripts/declare.py` locally with a desktop for the local dialogs. Tell the user to complete the local window, review the local review window and approve or cancel when prompted. The process must be allowed to remain running while the user interacts; do not terminate it merely because it waits for input. If local GUI interaction is unavailable, explain that limitation and stop. Never submit without the user's explicit approval in this run.
 
 The website can change. If automation fails, tell the user to check the form manually at https://www.tvlicensing.co.uk/make-declaration. Do not claim success unless the user confirms that TV Licensing displayed a confirmation. A submission attempt may have succeeded even if the script reports an error afterwards: check for confirmation before retrying.
 
 Only if the user requests a reminder after a confirmed submission, offer a reminder for renewal; never auto-submit a future declaration.
+
+The browser runs headlessly. Personal details, address selection, final review and confirmation appear in local windows. Optional cookies are always rejected; automation stops if rejection cannot be verified.
