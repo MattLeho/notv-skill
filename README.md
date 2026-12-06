@@ -1,25 +1,39 @@
 # No TV
 
-A skill for Claude Code and Codex that helps complete a UK TV Licensing No Licence Needed declaration. A local Python program collects your details in a window and uses Playwright to fill the website. You confirm the statement, then review the site and approve the final submission yourself.
+Help prepare a UK TV Licensing **No Licence Needed** declaration in Claude Cowork, ChatGPT Work, Claude Code or Codex. Always reject optional cookies and leave the final Submit page for the user.
 
 ## Install
 
-Requires Node.js 22.20 or later. Repository: `github.com/MattLeho/notv-skill`:
+Claude Code and Codex (requires Node.js as required by the skills installer):
 
 ```sh
 npx skills add MattLeho/notv-skill --skill notv -g
 ```
 
-Choose Claude Code, Codex or both. Restart the agent if necessary. Ask it: “Use No TV to help me make a No Licence Needed declaration.”
+Choose either or both agents. Then ask: “Use No TV to prepare my No Licence Needed declaration and stop for my final review.”
 
-Python, Tkinter, Playwright and the Playwright Chromium browser are required. The skill can guide the setup. The program requires an interactive desktop; remote or sandboxed agents may not be able to open its windows.
+Claude Cowork: download `notv.zip` from this repository and upload under Customize > Skills > Upload a skill, where available. Enable the built-in browser or Claude in Chrome.
 
-## Privacy and eligibility
+ChatGPT Work desktop: ask the skill installer/creator to install the skill folder at https://github.com/MattLeho/notv-skill/tree/main/skills/notv into your local skills. Local skills do not install a cloud plugin or automatically become available on web/mobile. Enable a browser tool in the chat.
 
-Enter details directly into the local window, not the chat. The script holds them in memory and does not intentionally save or print them. They are sent to TV Licensing's website and may be handled by the browser or operating system; the input window is not an encrypted secret store. Avoid screen sharing if necessary.
+## How it works
 
-A TV Licence is generally needed to watch or record live TV, or use BBC iPlayer, with limited exceptions. Check [TV Licensing's guidance](https://www.tvlicensing.co.uk/do-you-need-a-licence) for your circumstances. You are responsible for your declaration. This project is independent and not affiliated with TV Licensing or the BBC. Site changes can break automation; check the confirmation and email before retrying.
+The skill checks the runtime's capabilities, confirms the declaration and details, rejects optional cookies, prepares the form in the connected browser, and leaves that same tab for you to review and submit. It does not need popup windows on your computer.
 
-The browser runs headlessly. Personal details, address selection, final review and confirmation appear in local windows. Optional cookies are always rejected; automation stops if rejection cannot be verified.
+Hosted browser tools do not universally expose Python access. When a supported same-session Chromium connection exists, the included Python adapter fills the form deterministically on the agent's machine. Otherwise the skill explains that it must use the runtime's native browser tools. If you require script-only automation, it stops rather than pretending to support that environment.
 
-Verified live on 6 December 2026 through final review and cancellation, with optional cookies rejected. Actual submission and confirmation are untested. Review happens in a local window, not the agent connected browser.
+Private API-key-style input boxes are not universally available. Ordinary chat prompts and masked fields do not guarantee secrecy. The skill explains available input options before collecting personal details. Direct browser entry may still be visible to the agent/provider. No details are intentionally saved in the repository or memory.
+
+## Compatibility and verification
+
+| Environment | Route | Verification |
+|---|---|---|
+| Claude Cowork | Connected browser; optional script bridge only if explicitly provided | Instructions based on official docs; not tested in Cowork |
+| ChatGPT Work desktop | Connected browser; optional script bridge only if explicitly provided | Instructions based on official docs; not tested in Work |
+| Claude Code | Chrome integration or configured browser; optional CDP adapter | Not tested in Claude Code |
+| Codex | Desktop browser or configured CLI browser; optional CDP adapter | Python adapter tested independently; host flow not tested |
+
+A headless live test on 6 December 2026 rejected optional cookies, filled test details, selected an address and reached final review without submitting. The current adapter additionally preserves the host-owned tab for handoff. Actual submission and receipt of a reference are untested. Browser handoff and private-input behavior require verification in each host before advertising full support.
+
+
+A TV Licence is generally required to watch or record live TV or use BBC iPlayer, with limited exceptions. Check [TV Licensing's guidance](https://www.tvlicensing.co.uk/do-you-need-a-licence). You are responsible for the accuracy of the declaration. This project is independent of TV Licensing and the BBC.

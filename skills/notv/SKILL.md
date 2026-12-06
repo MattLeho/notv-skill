@@ -1,23 +1,20 @@
 ---
 name: notv
-description: Help someone complete a UK TV Licensing No Licence Needed declaration using a local Python form and browser automation.
+description: Help make a UK TV Licensing No Licence Needed declaration in Claude Cowork, ChatGPT Work, Claude Code or Codex, rejecting optional cookies and stopping for final review.
 ---
 
 # No TV
 
-Run the bundled Python script locally. It asks for personal details in a local window, confirms the declaration, fills the TV Licensing site using Playwright, and asks the user to review and approve in the same run. Do not ask the user to put their personal details in chat, command arguments, or a file. Do not read or capture the form, screenshots, or browser contents. Do not fill the site yourself using an LLM browser. The script does not save details or print them, but the browser, operating system and TV Licensing website may handle them according to their own settings and policies.
+Use the agent runtime and its connected browser. Do not require a GUI window on the user's desktop. Read [the runtime guide](references/runtimes.md) to select the route, then [the form guide](references/form.md).
 
-Install Python Playwright and Chromium if needed, with the user's normal package management tools:
+Before collecting details, explain the available route. Prefer deterministic Python only when the host explicitly provides a supported connection to the same browser session the user can inspect. Never discover or enable browser debugging yourself, copy browser profiles, transfer cookies, or pretend a separately launched browser is the agent's connected tab. If no script connection is available, say that the supported route uses the host's browser tools. If the user requires script-only automation, stop and explain the missing capability.
 
-```sh
-python -m pip install playwright
-python -m playwright install chromium
-```
+Private input is capability-dependent. Use a host-provided private input tool only if its documentation says how values reach the script without entering model context. Ordinary chat questions, structured question boxes, masked text fields and stdin are not secret stores. If no such tool exists, explain this before asking for name, email or address; offer entering those fields directly into the connected website during user takeover, or sharing them in chat if the user prefers. Never promise that browser entry is invisible to the agent or provider. Keep mobile optional and blank by default. Do not save details in the skill, repository, memory, screenshots or reports.
 
-Run `python <installed-skill-directory>/scripts/declare.py` locally with a desktop for the local dialogs. Tell the user to complete the local window, review the local review window and approve or cancel when prompted. The process must be allowed to remain running while the user interacts; do not terminate it merely because it waits for input. If local GUI interaction is unavailable, explain that limitation and stop. Never submit without the user's explicit approval in this run.
+Confirm this on each run before checking the declaration: no one at the address watches or records live TV on any channel or streaming service, or uses BBC iPlayer (except S4C on demand), and they will get a licence before doing so. Ask address type, whether anyone lives there, and whether they expect to start watching within the next year (and the date if yes). Someone who cannot confirm should check https://www.tvlicensing.co.uk/do-you-need-a-licence instead.
 
-The website can change. If automation fails, tell the user to check the form manually at https://www.tvlicensing.co.uk/make-declaration. Do not claim success unless the user confirms that TV Licensing displayed a confirmation. A submission attempt may have succeeded even if the script reports an error afterwards: check for confirmation before retrying.
+Always reject optional cookies using Essential cookies only. Verify the choice before entering personal details. Stop if rejection fails; never silently continue or accept all.
 
-Only if the user requests a reminder after a confirmed submission, offer a reminder for renewal; never auto-submit a future declaration.
+Prepare the form in the same connected browser session. Ask the user to resolve ambiguous addresses, review the complete details and approve continuation to the final page. Leave the final acknowledgement and Submit untouched for the user. Use the host's documented user-takeover mechanism, if available, to hand over that exact tab. Otherwise explain how the user can access the existing session; a fresh URL is not a handoff. If they cannot access it, stop and explain the limitation.
 
-The browser runs headlessly. Personal details, address selection, final review and confirmation appear in local windows. Optional cookies are always rejected; automation stops if rejection cannot be verified.
+Do not report submission or a reference until the confirmation page or user establishes it. Do not auto-renew. Only create a renewal reminder if requested after a confirmed submission.
