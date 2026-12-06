@@ -1,0 +1,6 @@
+details.json
+**/details.json
+tvl_screenshots/
+**/tvl_screenshots/
+__pycache__/
+*.pyc
